@@ -2,7 +2,7 @@
 # Image de Carnet : construit l'interface (Vite + React), puis ne garde que le serveur Node 22 et le build statique.
 # Versions épinglées par étiquette ET empreinte : une mise à jour est un changement de ce fichier, relu comme du code.
 
-FROM node:22.23.4-alpine3.24@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914 AS interface
+FROM node:22.24.0-alpine3.24@sha256:c61d3350ca158f233d0089b94230c2225bbad04cf25d7c7b9f7dd1a113ff8a75 AS interface
 WORKDIR /src/web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -10,7 +10,7 @@ COPY shared /src/shared
 COPY web/ ./
 RUN npx vite build
 
-FROM node:22.23.4-alpine3.24@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914
+FROM node:22.24.0-alpine3.24@sha256:c61d3350ca158f233d0089b94230c2225bbad04cf25d7c7b9f7dd1a113ff8a75
 ENV NODE_ENV=production
 WORKDIR /app/server
 # git sert seulement à LIRE l'historique des pages (git log, git cat-file), jamais à écrire.
